@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google — logo animation</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#fff}
+.stage{
+  height:100%;display:grid;place-items:center;position:relative;isolation:isolate;
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(245,247,252,.96) 0%,rgba(244,247,252,.88) 34%,transparent 69%),
+    radial-gradient(ellipse at 19% 17%,rgba(66,133,244,.12),transparent 38%),
+    radial-gradient(ellipse at 81% 79%,rgba(251,188,5,.14),transparent 36%),
+    linear-gradient(135deg,#f7f8fb 4%,#f2f5fa 51%,#fbf8f2 100%);
+}
+svg{
+  width:min(100vw,177.78vh);height:min(100vh,56.25vw);
+  display:block;overflow:visible;position:relative;z-index:1;
+}
+.letter{
+  font-family:Arial,Helvetica,sans-serif;font-size:168px;font-weight:600;
+  opacity:0;animation:form 5.9s ease-in-out 1 forwards;
+  letter-spacing:-3px;paint-order:stroke fill;
+  filter:drop-shadow(0 5px 8px rgba(31,41,55,.10));
+}
+.dot{
+  opacity:0;filter:url(#glow);
+  animation:travel 5.9s cubic-bezier(.22,.72,.19,1) 1 forwards;
+  transform-box:fill-box;transform-origin:center;
+}
+.halo{
+  opacity:0;animation:halo 5.9s ease-out 1 forwards;
+  transform-box:fill-box;transform-origin:center;
+}
+@keyframes travel{
+  0%,3%{opacity:0;transform:translateX(-500px) scale(.55)}
+  6%{opacity:1}
+  25%{opacity:1;transform:translateX(0) scale(1)}
+  30%,100%{opacity:0;transform:translateX(0) scale(.7)}
+}
+@keyframes form{
+  0%,27%{opacity:0;transform:scale(.18,.18);transform-origin:center}
+  33%{opacity:1;transform:scale(1.07,1.07)}
+  36%,100%{opacity:1;transform:scale(1,1)}
+}
+@keyframes halo{
+  0%,28%{opacity:0;transform:scale(.2)}
+  34%{opacity:.24;transform:scale(1.4)}
+  39%,100%{opacity:0;transform:scale(1.8)}
+}
+.d1{animation-delay:0s}.d2{animation-delay:.16s}.d3{animation-delay:.32s}
+.d4{animation-delay:.48s}.d5{animation-delay:.64s}.d6{animation-delay:.8s}
+.l1{animation-delay:2.15s}.l2{animation-delay:2.52s}.l3{animation-delay:2.89s}
+.l4{animation-delay:3.26s}.l5{animation-delay:3.63s}.l6{animation-delay:4s}
+.h1{animation-delay:2.15s}.h2{animation-delay:2.52s}.h3{animation-delay:2.89s}
+.h4{animation-delay:3.26s}.h5{animation-delay:3.63s}.h6{animation-delay:4s}
+
+.burst{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.spark{
+  position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);
+  background:var(--c);border-radius:var(--round);opacity:0;
+  filter:drop-shadow(0 0 4px color-mix(in srgb,var(--c) 48%,transparent));
+  animation:burst 10s cubic-bezier(.08,.38,.2,1) 1 forwards;
+}
+.spark:nth-child(3n){animation-delay:.05s}
+.spark:nth-child(4n){animation-delay:.1s}
+.spark:nth-child(5n){animation-delay:.08s}
+@keyframes burst{
+  0%,45%{opacity:0;transform:translate(0,0) scale(.12) rotate(0)}
+  50%{opacity:1;transform:translate(0,0) scale(1)}
+  66%{opacity:1;transform:translate(calc(var(--dx)*.28),calc(var(--dy)*.28)) scale(.96) rotate(calc(var(--rot)*.22))}
+  100%{opacity:1;transform:translate(var(--dx),var(--dy)) scale(.9) rotate(var(--rot))}
+}
+@media(max-aspect-ratio:3/4){
+  svg{width:100vw;height:100vh;max-height:100vh}
+  .letter{font-size:clamp(118px,15vw,168px)}
+}
+@media(max-width:480px){
+  svg{width:100vw;height:100vh;max-height:100vh}
+  .letter{font-size:clamp(112px,15vw,150px)}
+  .stage{background:radial-gradient(ellipse at 50% 48%,rgba(245,247,252,.96),transparent 70%),linear-gradient(145deg,#f5f7fb,#f8f5ee)}
+}
+@media(prefers-reduced-motion:reduce){
+  .dot{animation:none;opacity:0}
+  .letter{animation:none;opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<main class="stage">
+<svg viewBox="0 0 1920 1080" role="img"
+     aria-label="Six colored dots travel in and form the word Google">
+  <defs>
+    <filter id="glow" x="-150%" y="-150%" width="400%" height="400%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g fill="none" stroke="none">
+    <circle class="halo h1" cx="700" cy="540" r="12" fill="#4285F4"/>
+    <circle class="halo h2" cx="828" cy="540" r="12" fill="#EA4335"/>
+    <circle class="halo h3" cx="943" cy="540" r="12" fill="#FBBC05"/>
+    <circle class="halo h4" cx="1058" cy="540" r="12" fill="#4285F4"/>
+    <circle class="halo h5" cx="1172" cy="540" r="12" fill="#34A853"/>
+    <circle class="halo h6" cx="1270" cy="540" r="12" fill="#EA4335"/>
+
+    <circle class="dot d1" cx="700" cy="540" r="12" fill="#4285F4"/>
+    <circle class="dot d2" cx="828" cy="540" r="12" fill="#EA4335"/>
+    <circle class="dot d3" cx="943" cy="540" r="12" fill="#FBBC05"/>
+    <circle class="dot d4" cx="1058" cy="540" r="12" fill="#4285F4"/>
+    <circle class="dot d5" cx="1172" cy="540" r="12" fill="#34A853"/>
+    <circle class="dot d6" cx="1270" cy="540" r="12" fill="#EA4335"/>
+  </g>
+  <g dominant-baseline="middle" text-anchor="middle">
+    <text class="letter l1" x="700" y="540" fill="#4285F4">G</text>
+    <text class="letter l2" x="828" y="540" fill="#EA4335">o</text>
+    <text class="letter l3" x="943" y="540" fill="#FBBC05">o</text>
+    <text class="letter l4" x="1058" y="540" fill="#4285F4">g</text>
+    <text class="letter l5" x="1172" y="540" fill="#34A853">l</text>
+    <text class="letter l6" x="1270" y="540" fill="#EA4335">e</text>
+  </g>
+</svg>
+<div class="burst" aria-hidden="true" id="burst"></div>
+</main>
+<script>
+(()=>{
+  const svg=document.querySelector("svg");
+  const fit=()=>svg.setAttribute(
+    "viewBox",innerWidth<innerHeight?"500 320 920 440":"0 0 1920 1080"
+  );
+  fit();
+  addEventListener("resize",fit);
+
+  const box=document.getElementById("burst");
+  const colors=["#4285F4","#EA4335","#FBBC05","#34A853","#fbbc05","#4285f4"];
+  let seed=731;
+  const rand=()=>{
+    seed=(seed*16807)%2147483647;
+    return(seed-1)/2147483646;
+  };
+
+  for(let i=0;i<64;i++){
+    const el=document.createElement("i");
+    el.className="spark";
+    const x=5+rand()*90;
+    const y=8+rand()*82;
+    const angle=rand()*Math.PI*2;
+    const dist=90+rand()*260;
+
+    el.style.setProperty("--x",x+"%");
+    el.style.setProperty("--y",y+"%");
+    el.style.setProperty("--dx",Math.cos(angle)*dist+"px");
+    el.style.setProperty("--dy",Math.sin(angle)*dist+"px");
+    el.style.setProperty("--rot",Math.round(rand()*900-450)+"deg");
+    el.style.setProperty("--size",(3+rand()*6)+"px");
+    el.style.setProperty("--round",rand()>.5?"50%":"1px");
+    el.style.setProperty("--c",colors[Math.floor(rand()*colors.length)]);
+    box.appendChild(el);
+  }
+})();
+</script>
+</body>
+</html>
